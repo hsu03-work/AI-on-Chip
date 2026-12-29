@@ -2,7 +2,9 @@
 
 **SystemVerilog · C · Python** &nbsp; / &nbsp; NCKU coursework
 
-I explored two implementation questions. How can an INT8 processing element handle unsigned activations? How much CPU work can a convolution kernel avoid by reusing data?
+I implemented an INT8 processing element in SystemVerilog and optimized four quantized CPU kernels in C. The PE passed **256 output checks** across two simulations. The CPU kernels used **56.07–75.95% fewer cycles** than their respective baselines.
+
+The same representation choice matters in both designs. An activation byte of 128 represents zero, so the PE must center it before multiplication and the CPU convolution must use 128 at the padded image border.
 
 ## 01 &nbsp; Processing element
 
